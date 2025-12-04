@@ -32,7 +32,6 @@ export default defineConfig({
           'managers': [
             './src/managers/AudioManager.js',
             './src/managers/UIManager.js',
-            './src/managers/DebugOverlay.js',
             './src/managers/SaveManager.js',
             './src/managers/PoolManager.js',
             './src/managers/SceneRouter.js'

@@ -12,7 +12,6 @@ import { AudioManager } from '../managers/AudioManager.js';
 import { PoolManager } from '../managers/PoolManager.js';
 import { SaveManager } from '../managers/SaveManager.js';
 import { SceneRouter } from '../managers/SceneRouter.js';
-import { DebugOverlay } from '../managers/DebugOverlay.js';
 
 export class ExampleGameScene extends Phaser.Scene {
   constructor() {
@@ -75,12 +74,6 @@ export class ExampleGameScene extends Phaser.Scene {
       currentVersion: '1.0.0'
     });
 
-    // 调试工具
-    this.debugOverlay = new DebugOverlay(this, {
-      visible: true,
-      x: 10,
-      y: 10
-    });
   }
 
   /**
@@ -205,7 +198,7 @@ export class ExampleGameScene extends Phaser.Scene {
         padding: { x: 40, y: 20 }
       }
     );
-    this.pauseMenuContainer.add(resumeButton.container);
+    this.pauseMenuContainer.add(resumeButton);
 
     // 返回菜单按钮
     const menuButton = this.uiManager.createButton(
@@ -222,7 +215,7 @@ export class ExampleGameScene extends Phaser.Scene {
         padding: { x: 40, y: 20 }
       }
     );
-    this.pauseMenuContainer.add(menuButton.container);
+    this.pauseMenuContainer.add(menuButton);
 
     // 初始隐藏暂停菜单
     this.pauseMenuContainer.setVisible(false);
@@ -327,9 +320,6 @@ export class ExampleGameScene extends Phaser.Scene {
     // if (input.xAxis !== 0 || input.yAxis !== 0) {
     //   console.log('Movement:', input.xAxis, input.yAxis);
     // }
-
-    // 更新调试信息
-    // this.debugOverlay.addCustomInfo('Time', Math.floor(time / 1000));
   }
 
   /**
@@ -343,10 +333,6 @@ export class ExampleGameScene extends Phaser.Scene {
     // 清理管理器
     if (this.poolManager) {
       this.poolManager.destroyAll();
-    }
-
-    if (this.debugOverlay) {
-      this.debugOverlay.destroy();
     }
   }
 }

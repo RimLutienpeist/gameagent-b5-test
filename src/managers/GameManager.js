@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { Bridge } from './Bridge.js';
 import { CONFIG } from '../config.js';
 
 export const EVT = Object.freeze({
@@ -12,7 +11,7 @@ export const EVT = Object.freeze({
 });
 
 class GM extends Phaser.Events.EventEmitter {
-  constructor(bridge = Bridge) {
+  constructor(bridge = null) {
     super();
     this.bridge = bridge;
     // default orientation can be overridden by host/bridge later
