@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phaser 游戏框架示例</title>
+  <!-- 移动端视口设置：确保游戏全屏显示，禁止用户缩放 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <style>
+    /* 页面与游戏容器样式：全屏填充，去除默认边距 */
+    html, body {
+      width: 100%; height: 100%;
+      margin: 0; padding: 0;
+      background: #000; /* 背景黑色，游戏未开始时的底色 */
+      overflow: hidden;  /* 禁止滚动以全屏显示游戏 */
+    }
+    #game-root {
+      width: 100%; height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <!-- 游戏容器，将在此处创建 Phaser 游戏画布 -->
+  <div id="game-root"></div>
+
+  <!-- 加载游戏入口脚本: 与 src/main.js 保持一致 -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

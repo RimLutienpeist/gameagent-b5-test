@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "image-gen-tool": {
+      "command": "/home/leke/playground/sysp-img-test/img-gen-tool/venv/bin/python",
+      "args": [
+        "/home/leke/playground/sysp-img-test/img-gen-tool/mcp_server.py"
+      ],
+      "timeout": 30000
+    }
+  },
+  "$version": 2
+}
